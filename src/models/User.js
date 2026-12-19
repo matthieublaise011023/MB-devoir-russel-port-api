@@ -58,16 +58,15 @@ const userSchema = new mongoose.Schema(
 // ============================================================
 
 // Avant chaque sauvegarde d'un User, hash le password s'il a été modifié
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   // Si le mot de passe n'a pas été modifié, on passe au suivant
   // (évite de re-hasher un password déjà hashé lors d'une mise à jour d'un autre champ)
-  if (!this.isModified('password')) return next();
+  if (!this.isModified('password')) return;
 
   // Hash le mot de passe avec bcrypt (10 rounds de salt)
   // "this.password" = le mot de passe en clair reçu
   const salt = await bcrypt.genSalt(10);       // génère un sel aléatoire (10 rounds)
   this.password = await bcrypt.hash(this.password, salt); // hash + sel
-  next(); // passe au middleware suivant
 });
 
 // ============================================================

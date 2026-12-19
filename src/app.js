@@ -110,6 +110,21 @@ const loginLimiter = rateLimit({
   message: 'Trop de tentatives de connexion, réessayez plus tard.',
 });
 
+// ============================================================
+// Montage des routes
+// ============================================================
+
+// Importe le routeur d'authentification
+const authRoutes = require('./routes/api/auth');
+
+// Monte les routes d'auth sur /api (→ /api/login, /api/logout)
+app.use('/api', authRoutes);
+
+// Importe le routeur users
+const userRoutes = require('./routes/api/users');
+
+// Monte les routes users sur /api (→ /api/users, /api/users/:email)
+app.use('/api/users', userRoutes);
 
 // ============================================================
 // Export de l'application
