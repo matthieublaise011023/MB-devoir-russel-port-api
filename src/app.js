@@ -18,7 +18,7 @@ const rateLimit = require('express-rate-limit');
 const session = require('express-session');
 
 // Stocke les sessions dans MongoDB (survit aux redémarrages du serveur)
-const MongoStore = require('connect-mongo');
+const { MongoStore } = require('connect-mongo');
 
 // Moteur de templates EJS pour le rendu HTML côté serveur
 const path = require('path');
