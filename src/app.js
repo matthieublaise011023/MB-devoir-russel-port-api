@@ -132,6 +132,12 @@ const catwayRoutes = require('./routes/api/catways');
 // Monte les routes catways sur /api/catways
 app.use('/api/catways', catwayRoutes);
 
+// Importe le routeur reservations
+const reservationRoutes = require('./routes/api/reservations');
+
+// Monte les routes reservations sous /api/catways/:id/reservations
+app.use('/api/catways/:id/reservations', reservationRoutes);
+
 // ============================================================
 // Export de l'application
 // ============================================================

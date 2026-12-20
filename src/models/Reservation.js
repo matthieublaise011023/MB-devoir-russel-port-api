@@ -57,14 +57,12 @@ const reservationSchema = new mongoose.Schema(
 // ============================================================
 
 // Ajoute un validateur au niveau du document (schéma)
-reservationSchema.pre('validate', function (next) {
+reservationSchema.pre('validate', function () {
   // Si les deux dates sont présentes et que endDate <= startDate → erreur
   if (this.startDate && this.endDate && this.endDate <= this.startDate) {
     // Invalide le champ endDate avec un message explicite
     this.invalidate('endDate', 'La date de fin doit être postérieure à la date de début');
   }
-  // Passe au middleware suivant (validation ou save)
-  next();
 });
 
 // ============================================================
