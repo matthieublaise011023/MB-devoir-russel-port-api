@@ -126,6 +126,12 @@ const userRoutes = require('./routes/api/users');
 // Monte les routes users sur /api (→ /api/users, /api/users/:email)
 app.use('/api/users', userRoutes);
 
+// Importe le routeur catways
+const catwayRoutes = require('./routes/api/catways');
+
+// Monte les routes catways sur /api/catways
+app.use('/api/catways', catwayRoutes);
+
 // ============================================================
 // Export de l'application
 // ============================================================
