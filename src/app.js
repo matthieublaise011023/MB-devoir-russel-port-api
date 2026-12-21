@@ -11,8 +11,8 @@ const express = require('express');
 // Sécurise les headers HTTP (protection XSS, clickjacking, sniffing...)
 const helmet = require('helmet');
 
-// Limite le nombre de requêtes par IP (anti-bruteforce, notamment sur /login)
-const rateLimit = require('express-rate-limit');
+// Importe le rate limiter pour les routes de login
+const { loginLimiter } = require('./config/rateLimit');
 
 // Gestion des sessions utilisateur (cookie httpOnly signé)
 const session = require('express-session');
@@ -120,17 +120,6 @@ app.use((req, res, next) => {
 });
 
 // ============================================================
-// Rate limiting (anti-bruteforce sur /login)
-// ============================================================
-
-// Limite à 5 tentatives de connexion par IP toutes les 15 minutes
-const loginLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes en ms
-  max: 5, // 5 requêtes max par fenêtre
-  message: 'Trop de tentatives de connexion, réessayez plus tard.',
-});
-
-// ============================================================
 // Montage des routes
 // ============================================================
 
@@ -181,6 +170,32 @@ const webUserRoutes = require('./routes/web/users');
 
 // Monte les routes web users sur /users
 app.use('/users', webUserRoutes);
+
+// Importe swagger-ui-express pour servir l'interface Swagger
+const swaggerUi = require('swagger-ui-express');
+
+// Importe la spec Swagger générée
+const swaggerSpec = require('./config/swagger');
+
+// Monte l'interface Swagger UI sur /api-docs
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+// ============================================================
+// Middleware 404 : capture toutes les requêtes non appariées
+// ============================================================
+
+app.use((req, res, next) => {
+  // Crée une erreur 404 et la transmet à l'errorHandler
+  const notFoundErr = new Error(`Route introuvable : ${req.method} ${req.originalUrl}`);
+  notFoundErr.status = 404;
+  next(notFoundErr);
+});
+
+// Importe le middleware de gestion d'erreurs
+const errorHandler = require('./middlewares/errorHandler');
+
+// Monte le middleware d'erreurs EN DERNIER (après toutes les routes)
+app.use(errorHandler);
 
 // ============================================================
 // Export de l'application

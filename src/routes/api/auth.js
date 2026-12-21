@@ -12,7 +12,7 @@ const router = express.Router();
 const { login, logout } = require('../../controllers/authController');
 
 // Importe le rate limiter défini dans app.js pour le login
-// (sera injecté plus tard — pour l'instant on ne l'utilise pas ici)
+const { loginLimiter } = require('../../config/rateLimit');
 
 // ============================================================
 // POST /api/login — Connexion
@@ -50,7 +50,7 @@ const { login, logout } = require('../../controllers/authController');
  *       429:
  *         description: Trop de tentatives
  */
-router.post('/login', login);
+router.post('/login', loginLimiter, login);
 
 // ============================================================
 // GET /api/logout — Déconnexion

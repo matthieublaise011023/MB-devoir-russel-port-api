@@ -19,6 +19,9 @@ const {
 // Importe le middleware d'authentification
 const { requireAuth } = require('../../middlewares/auth');
 
+// Importe le rate limiter pour les routes de login
+const { loginLimiter } = require('../../config/rateLimit');
+
 // ============================================================
 // GET / — Page d'accueil (formulaire de login)
 // ============================================================
@@ -31,7 +34,7 @@ router.get('/', loginPage);
 // ============================================================
 
 // Route publique : traite le formulaire de login
-router.post('/login', loginWeb);
+router.post('/login',loginLimiter, loginWeb);
 
 // ============================================================
 // GET /logout — Déconnexion (web)
