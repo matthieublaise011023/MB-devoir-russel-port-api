@@ -34,6 +34,9 @@ const expressLayouts = require('express-ejs-layouts');
 // Initialise l'application Express
 const app = express();
 
+// Trust proxy (Render) : permet à Express de détecter le HTTPS derrière le reverse proxy
+app.set('trust proxy', 1);
+
 
 // ============================================================
 // Configuration du moteur de templates (EJS + layouts)
