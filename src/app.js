@@ -92,6 +92,8 @@ app.use(
       httpOnly: true,
       // Protection CSRF : cookie envoyé uniquement pour le même site
       sameSite: 'lax',
+      // En production (HTTPS) → cookie envoyé uniquement sur HTTPS
+      secure: process.env.NODE_ENV === 'production',
       // Durée de vie du cookie en millisecondes
       maxAge: Number(process.env.SESSION_MAX_AGE) || 86400000,
     },
