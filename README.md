@@ -39,9 +39,19 @@ cp .env.example .env
 
 ## Import des données
 
+Les données peuvent être importées de deux façons :
+
+### Méthode 1 — Script de seed (recommandée)
+
 ```bash
 npm run seed
 ```
+### Méthode 2 — MongoDB Compass
+1. Ouvrir MongoDB Compass et se connecter au cluster Atlas
+2. Sélectionner la base russel-port
+3. Pour chaque collection (catways, reservations) : Add Data -> Import JSON or CSV file -> sélectionner le fichier correspondant dans data/
+4. Cliquer sur Import
+
 
 ## Lancement
 
