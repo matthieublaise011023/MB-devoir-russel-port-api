@@ -98,6 +98,26 @@ app.use(
   })
 );
 
+// ============================================================
+// Middleware : injecte l'utilisateur connecté dans res.locals
+// (accessible dans toutes les vues EJS via "user")
+// ============================================================
+
+app.use((req, res, next) => {
+  // Si une session existe avec un userId → on expose l'utilisateur
+  if (req.session && req.session.userId) {
+    res.locals.user = {
+      id: req.session.userId,
+      username: req.session.username,
+      email: req.session.email,
+      role: req.session.role,
+    };
+  } else {
+    // Sinon → user = null (le header ne s'affichera pas)
+    res.locals.user = null;
+  }
+  next();
+});
 
 // ============================================================
 // Rate limiting (anti-bruteforce sur /login)
@@ -137,6 +157,30 @@ const reservationRoutes = require('./routes/api/reservations');
 
 // Monte les routes reservations sous /api/catways/:id/reservations
 app.use('/api/catways/:id/reservations', reservationRoutes);
+
+// Importe le routeur web
+const webRoutes = require('./routes/web/web');
+
+// Monte les routes web à la racine (→ /, /login, /logout, /dashboard)
+app.use('/', webRoutes);
+
+// Importe le routeur web catways
+const webCatwayRoutes = require('./routes/web/catways');
+
+// Monte les routes web catways sur /catways
+app.use('/catways', webCatwayRoutes);
+
+// Importe le routeur web reservations
+const webReservationRoutes = require('./routes/web/reservations');
+
+// Monte les routes web reservations sur /reservations
+app.use('/reservations', webReservationRoutes);
+
+// Importe le routeur web users
+const webUserRoutes = require('./routes/web/users');
+
+// Monte les routes web users sur /users
+app.use('/users', webUserRoutes);
 
 // ============================================================
 // Export de l'application

@@ -1,0 +1,50 @@
+<!-- Page d'accueil : présentation + formulaire de login + lien doc API -->
+<section class="home">
+  <h1>Bienvenue au Port de Plaisance Russell</h1>
+
+  <p class="home-intro">
+    Application de gestion du port de plaisance Russell : catways, réservations et utilisateurs.
+    Connectez-vous pour accéder au tableau de bord.
+  </p>
+
+  <!-- Formulaire de connexion -->
+  <div class="login-card">
+    <h2>Connexion</h2>
+
+    <!-- Affichage d'un message d'erreur si présent -->
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form action="/login" method="POST">
+      <div class="form-group">
+        <label for="identifier">Email ou nom d'utilisateur</label>
+        <input
+          type="text"
+          id="identifier"
+          name="identifier"
+          placeholder="admin@russel.fr ou admin"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="••••••••"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary">Se connecter</button>
+    </form>
+  </div>
+
+  <!-- Lien vers la documentation API -->
+  <p class="home-doc-link">
+    <a href="/api-docs" target="_blank">📖 Documentation de l'API (Swagger)</a>
+  </p>
+</section>

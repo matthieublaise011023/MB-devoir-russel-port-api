@@ -1,0 +1,48 @@
+<!-- Tableau de bord : infos user, date du jour, réservations en cours -->
+<section class="dashboard">
+  <h1>Tableau de bord</h1>
+
+  <!-- Infos utilisateur connecté + date du jour -->
+  <div class="dashboard-header">
+    <div class="user-info">
+      <p><strong>Connecté en tant que :</strong> <%= user.username %></p>
+      <p><strong>Email :</strong> <%= user.email %></p>
+      <p><strong>Rôle :</strong> <%= user.role %></p>
+    </div>
+    <div class="date-info">
+      <p><strong>Date du jour :</strong> <%= today %></p>
+    </div>
+  </div>
+
+  <!-- Tableau des réservations en cours -->
+  <div class="dashboard-section">
+    <h2>Réservations en cours</h2>
+
+    <% if (ongoingReservations.length === 0) { %>
+      <p class="empty-message">Aucune réservation en cours.</p>
+    <% } else { %>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Catway</th>
+            <th>Client</th>
+            <th>Bateau</th>
+            <th>Début</th>
+            <th>Fin</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% ongoingReservations.forEach(function(reservation) { %>
+            <tr>
+              <td><%= reservation.catwayNumber %></td>
+              <td><%= reservation.clientName %></td>
+              <td><%= reservation.boatName %></td>
+              <td><%= new Date(reservation.startDate).toLocaleDateString('fr-FR') %></td>
+              <td><%= new Date(reservation.endDate).toLocaleDateString('fr-FR') %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</section>

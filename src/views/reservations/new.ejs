@@ -1,0 +1,47 @@
+<!-- Formulaire de création d'une réservation -->
+<section class="reservation-form">
+  <div class="page-header">
+    <h1>Nouvelle réservation</h1>
+    <a href="/reservations" class="btn">← Retour à la liste</a>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form action="/reservations" method="POST" class="form">
+    <div class="form-group">
+      <label for="catwayNumber">Catway *</label>
+      <select id="catwayNumber" name="catwayNumber" required>
+        <option value="">-- Choisir un catway --</option>
+        <% catways.forEach(function(catway) { %>
+          <option value="<%= catway.catwayNumber %>">
+            n°<%= catway.catwayNumber %> (<%= catway.catwayType %>)
+          </option>
+        <% }); %>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="clientName">Nom du client *</label>
+      <input type="text" id="clientName" name="clientName" minlength="2" maxlength="100" required>
+    </div>
+
+    <div class="form-group">
+      <label for="boatName">Nom du bateau *</label>
+      <input type="text" id="boatName" name="boatName" minlength="2" maxlength="100" required>
+    </div>
+
+    <div class="form-group">
+      <label for="startDate">Date de début *</label>
+      <input type="date" id="startDate" name="startDate" required>
+    </div>
+
+    <div class="form-group">
+      <label for="endDate">Date de fin *</label>
+      <input type="date" id="endDate" name="endDate" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Créer la réservation</button>
+  </form>
+</section>

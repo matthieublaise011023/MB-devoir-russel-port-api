@@ -1,0 +1,27 @@
+<!-- Détail d'un catway -->
+<section class="catway-detail">
+  <div class="page-header">
+    <h1>Catway n°<%= catway.catwayNumber %></h1>
+    <a href="/catways" class="btn">← Retour à la liste</a>
+  </div>
+
+  <div class="detail-card">
+    <dl class="detail-list">
+      <dt>Numéro</dt>
+      <dd><%= catway.catwayNumber %></dd>
+
+      <dt>Type</dt>
+      <dd><%= catway.catwayType %></dd>
+
+      <dt>État</dt>
+      <dd><%= catway.catwayState %></dd>
+    </dl>
+  </div>
+
+  <div class="actions-bar">
+    <a href="/catways/<%= catway.catwayNumber %>/edit" class="btn btn-primary">Modifier</a>
+    <form action="/catways/<%= catway.catwayNumber %>/delete" method="POST" class="inline-form confirm-delete">
+      <button type="submit" class="btn btn-danger">Supprimer</button>
+    </form>
+  </div>
+</section>

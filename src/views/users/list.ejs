@@ -1,0 +1,38 @@
+<!-- Liste des utilisateurs (admin only) -->
+<section class="users-list">
+  <div class="page-header">
+    <h1>Utilisateurs</h1>
+    <a href="/users/new" class="btn btn-primary">+ Nouvel utilisateur</a>
+  </div>
+
+  <% if (users.length === 0) { %>
+    <p class="empty-message">Aucun utilisateur enregistré.</p>
+  <% } else { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Nom d'utilisateur</th>
+          <th>Email</th>
+          <th>Rôle</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach(function(u) { %>
+          <tr>
+            <td><%= u.username %></td>
+            <td><%= u.email %></td>
+            <td><%= u.role %></td>
+            <td class="actions">
+              <a href="/users/<%= u.email %>" class="btn btn-sm">Voir</a>
+              <a href="/users/<%= u.email %>/edit" class="btn btn-sm">Modifier</a>
+              <form action="/users/<%= u.email %>/delete" method="POST" class="inline-form confirm-delete">
+                <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</section>

@@ -1,0 +1,42 @@
+<!-- Liste globale des réservations -->
+<section class="reservations-list">
+  <div class="page-header">
+    <h1>Réservations</h1>
+    <a href="/reservations/new" class="btn btn-primary">+ Nouvelle réservation</a>
+  </div>
+
+  <% if (reservations.length === 0) { %>
+    <p class="empty-message">Aucune réservation enregistrée.</p>
+  <% } else { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Catway</th>
+          <th>Client</th>
+          <th>Bateau</th>
+          <th>Début</th>
+          <th>Fin</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% reservations.forEach(function(reservation) { %>
+          <tr>
+            <td><%= reservation.catwayNumber %></td>
+            <td><%= reservation.clientName %></td>
+            <td><%= reservation.boatName %></td>
+            <td><%= new Date(reservation.startDate).toLocaleDateString('fr-FR') %></td>
+            <td><%= new Date(reservation.endDate).toLocaleDateString('fr-FR') %></td>
+            <td class="actions">
+              <a href="/reservations/<%= reservation._id %>" class="btn btn-sm">Voir</a>
+              <a href="/reservations/<%= reservation._id %>/edit" class="btn btn-sm">Modifier</a>
+              <form action="/reservations/<%= reservation._id %>/delete" method="POST" class="inline-form confirm-delete">
+                <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</section>

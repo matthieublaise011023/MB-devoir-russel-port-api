@@ -1,0 +1,38 @@
+<!-- Formulaire de création d'un utilisateur -->
+<section class="user-form">
+  <div class="page-header">
+    <h1>Nouvel utilisateur</h1>
+    <a href="/users" class="btn">← Retour à la liste</a>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form action="/users" method="POST" class="form">
+    <div class="form-group">
+      <label for="username">Nom d'utilisateur *</label>
+      <input type="text" id="username" name="username" minlength="3" maxlength="30" required>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input type="email" id="email" name="email" required>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Mot de passe *</label>
+      <input type="password" id="password" name="password" minlength="8" required>
+    </div>
+
+    <div class="form-group">
+      <label for="role">Rôle</label>
+      <select id="role" name="role">
+        <option value="user" selected>user</option>
+        <option value="admin">admin</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Créer l'utilisateur</button>
+  </form>
+</section>

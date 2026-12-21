@@ -1,0 +1,41 @@
+<!-- Formulaire de modification d'une réservation -->
+<section class="reservation-form">
+  <div class="page-header">
+    <h1>Modifier la réservation — <%= reservation.clientName %></h1>
+    <a href="/reservations" class="btn">← Retour à la liste</a>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form action="/reservations/<%= reservation._id %>/edit" method="POST" class="form">
+    <div class="form-group">
+      <label>Catway</label>
+      <input type="text" value="n°<%= reservation.catwayNumber %>" disabled>
+      <small class="form-hint">Le catway n'est pas modifiable.</small>
+    </div>
+
+    <div class="form-group">
+      <label for="clientName">Nom du client *</label>
+      <input type="text" id="clientName" name="clientName" value="<%= reservation.clientName %>" minlength="2" maxlength="100" required>
+    </div>
+
+    <div class="form-group">
+      <label for="boatName">Nom du bateau *</label>
+      <input type="text" id="boatName" name="boatName" value="<%= reservation.boatName %>" minlength="2" maxlength="100" required>
+    </div>
+
+    <div class="form-group">
+      <label for="startDate">Date de début *</label>
+      <input type="date" id="startDate" name="startDate" value="<%= new Date(reservation.startDate).toISOString().split('T')[0] %>" required>
+    </div>
+
+    <div class="form-group">
+      <label for="endDate">Date de fin *</label>
+      <input type="date" id="endDate" name="endDate" value="<%= new Date(reservation.endDate).toISOString().split('T')[0] %>" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+  </form>
+</section>

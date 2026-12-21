@@ -1,0 +1,33 @@
+<!-- Détail d'une réservation -->
+<section class="reservation-detail">
+  <div class="page-header">
+    <h1>Réservation — <%= reservation.clientName %></h1>
+    <a href="/reservations" class="btn">← Retour à la liste</a>
+  </div>
+
+  <div class="detail-card">
+    <dl class="detail-list">
+      <dt>Catway</dt>
+      <dd>n°<%= reservation.catwayNumber %></dd>
+
+      <dt>Client</dt>
+      <dd><%= reservation.clientName %></dd>
+
+      <dt>Bateau</dt>
+      <dd><%= reservation.boatName %></dd>
+
+      <dt>Début</dt>
+      <dd><%= new Date(reservation.startDate).toLocaleDateString('fr-FR') %></dd>
+
+      <dt>Fin</dt>
+      <dd><%= new Date(reservation.endDate).toLocaleDateString('fr-FR') %></dd>
+    </dl>
+  </div>
+
+  <div class="actions-bar">
+    <a href="/reservations/<%= reservation._id %>/edit" class="btn btn-primary">Modifier</a>
+    <form action="/reservations/<%= reservation._id %>/delete" method="POST" class="inline-form confirm-delete">
+      <button type="submit" class="btn btn-danger">Supprimer</button>
+    </form>
+  </div>
+</section>

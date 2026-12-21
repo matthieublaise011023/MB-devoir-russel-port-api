@@ -1,0 +1,27 @@
+<!-- Détail d'un utilisateur -->
+<section class="user-detail">
+  <div class="page-header">
+    <h1>Utilisateur — <%= user.username %></h1>
+    <a href="/users" class="btn">← Retour à la liste</a>
+  </div>
+
+  <div class="detail-card">
+    <dl class="detail-list">
+      <dt>Nom d'utilisateur</dt>
+      <dd><%= user.username %></dd>
+
+      <dt>Email</dt>
+      <dd><%= user.email %></dd>
+
+      <dt>Rôle</dt>
+      <dd><%= user.role %></dd>
+    </dl>
+  </div>
+
+  <div class="actions-bar">
+    <a href="/users/<%= user.email %>/edit" class="btn btn-primary">Modifier</a>
+    <form action="/users/<%= user.email %>/delete" method="POST" class="inline-form confirm-delete">
+      <button type="submit" class="btn btn-danger">Supprimer</button>
+    </form>
+  </div>
+</section>

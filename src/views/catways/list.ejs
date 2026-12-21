@@ -1,0 +1,38 @@
+<!-- Liste des catways -->
+<section class="catways-list">
+  <div class="page-header">
+    <h1>Catways</h1>
+    <a href="/catways/new" class="btn btn-primary">+ Nouveau catway</a>
+  </div>
+
+  <% if (catways.length === 0) { %>
+    <p class="empty-message">Aucun catway enregistré.</p>
+  <% } else { %>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Numéro</th>
+          <th>Type</th>
+          <th>État</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% catways.forEach(function(catway) { %>
+          <tr>
+            <td><%= catway.catwayNumber %></td>
+            <td><%= catway.catwayType %></td>
+            <td><%= catway.catwayState %></td>
+            <td class="actions">
+              <a href="/catways/<%= catway.catwayNumber %>" class="btn btn-sm">Voir</a>
+              <a href="/catways/<%= catway.catwayNumber %>/edit" class="btn btn-sm">Modifier</a>
+              <form action="/catways/<%= catway.catwayNumber %>/delete" method="POST" class="inline-form confirm-delete">
+                <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+</section>

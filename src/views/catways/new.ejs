@@ -1,0 +1,34 @@
+<!-- Formulaire de création d'un catway -->
+<section class="catway-form">
+  <div class="page-header">
+    <h1>Nouveau catway</h1>
+    <a href="/catways" class="btn">← Retour à la liste</a>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form action="/catways" method="POST" class="form">
+    <div class="form-group">
+      <label for="catwayNumber">Numéro *</label>
+      <input type="number" id="catwayNumber" name="catwayNumber" min="1" required>
+    </div>
+
+    <div class="form-group">
+      <label for="catwayType">Type *</label>
+      <select id="catwayType" name="catwayType" required>
+        <option value="">-- Choisir --</option>
+        <option value="long">long</option>
+        <option value="short">short</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="catwayState">État *</label>
+      <textarea id="catwayState" name="catwayState" rows="3" maxlength="500" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Créer le catway</button>
+  </form>
+</section>
