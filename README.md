@@ -54,6 +54,51 @@ npm start      # production
 
 Swagger UI : `/api-docs`
 
+## Déploiement
+
+L'application est déployée sur Render : https://mb-devoir-russel-port-api.onrender.com/
+
+## Compte de démonstration
+
+Email : admin@russel.fr
+Mot de passe : Admin1234!
+Rôle : admin
+
+## Routes API
+
+Auth
+- POST /api/login —— Connexion (email ou username + password)
+- GET /api/logout —— Déconnexion
+
+Catways
+- GET /api/catways —— Liste tous les catways
+- GET /api/catways/:id —— Détail d'un catway
+- POST /api/catways —— Créer un catway
+- PUT /api/catways/:id —— Modifier l'état ( catwayState uniquement)
+- DELETE /api/catways/:id —— Supprimer un catway
+
+Réservations (sous-ressource catway)
+- GET /api/catways/:id/reservations —— Liste les réservations d'un catway
+- GET /api/catways/:id/reservations/:idReservation —— Détail d'une réservation
+- POST /api/catways/:id/reservations —— Créer une réservation
+- PUT /api/catways/:id/reservations/:idReservation —— Modifier une réservation
+- DELETE /api/catways/:id/reservations/:idReservation —— Supprimer une réservation
+
+Utilisateurs
+- GET /api/users —— Listes tous les utilisateurs (admin)
+- GET /api/users/:email —— Détail d'un utilisateur (admin ou self)
+- POST /api/users —— Créer un utilisateur (admin)
+- PUT /api/users/:email —— Modifier un utilisateur (admin ou self, currentPassword requis pour email/password)
+- DELETE /api/users/:email —— Supprimer un utilisateur (admin)
+
+Pages web
+- / —— Page d'accueil (présentation + formulaire de login + lien doc API)
+- /dashboard —— Tableau de bord (infos user, date du jour, réservations en cours)
+- /catways —— CRUD catways
+- /reservations —— CRUD réservations
+- /users —— CRUD utilisateurs (admin)
+- /api-docs —— Documentation Swagger
+
 ## Auteur
 
 Nom : Matthieu Blaise
